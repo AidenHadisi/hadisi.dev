@@ -61,11 +61,14 @@ const links = [
     <main class:list={["flex-1 py-12 sm:py-16", { prose: markdown }]}>
       <slot />
     </main>
-    <footer class="flex justify-between border-t border-divider py-7 text-sm text-muted print:hidden">
+    <footer class="flex flex-wrap justify-between gap-3 border-t border-divider py-7 text-sm text-muted print:hidden">
       <span>© {new Date().getFullYear()} Aiden Hadisi</span>
-      <a href="/rss.xml" class="text-secondary">
-        RSS feed
-      </a>
+      <div class="flex gap-5 text-secondary">
+        <a href="https://github.com/AidenHadisi" rel="me">
+          GitHub
+        </a>
+        <a href="/rss.xml">RSS feed</a>
+      </div>
     </footer>
   </body>
 </html>
