@@ -8,23 +8,18 @@ import Surface from "@/components/Surface.astro";
   title="Aiden Hadisi"
   description="Aiden Hadisi’s projects and writing on software, machine learning and artificial intelligence."
 >
-  <div class="mb-16 flex items-center justify-between gap-6 md:my-12 md:mb-24">
+  <div class="intro mb-[clamp(56px,8vw,94px)] items-center justify-between gap-[5%] [@media(width>590px)]:flex">
     <div>
       <h1 class="sr-only">Aiden Hadisi</h1>
-      <p class="max-w-md text-lg leading-relaxed text-muted">
+      <p class="max-w-[39ch] text-[clamp(20px,2.8vw,26px)] leading-[1.48] tracking-tight text-pretty">
         I’m Aiden Hadisi. I write about software, machine learning and
         artificial intelligence.
       </p>
-      <div class="mt-7 flex items-center gap-6 font-semibold">
-        <a
-          class="rounded-md border border-on-primary bg-primary px-5 py-3 text-on-primary"
-          href="/projects/"
-        >
-          View my work &nbsp; ↗
+      <div class="mt-[22px] flex gap-[26px] text-[15px] font-semibold text-secondary">
+        <a class="border-b border-secondary pb-[3px]" href="/projects/">
+          View my work ↗
         </a>
-        <a class="text-secondary underline underline-offset-4" href="/resume/">
-          Résumé
-        </a>
+        <a href="/resume/">Résumé</a>
       </div>
     </div>
     <Surface />
@@ -42,3 +37,11 @@ import Surface from "@/components/Surface.astro";
     <Entries collection="projects" limit={3} />
   </section>
 </Layout>
+
+<style>
+  @media screen {
+    :global(main):has(> .intro) {
+      padding-top: clamp(42px, 7vw, 80px);
+    }
+  }
+</style>
