@@ -2,9 +2,9 @@
 
 Aiden Hadisi’s portfolio, résumé and blog about software engineering and AI/ML. Astro generates the site as static HTML. Content lives in Git as Markdown, with MDX for posts that embed components.
 
-**Docs only.** The application, package manifest and scripts have yet to be scaffolded. See [AGENTS.md](AGENTS.md) for the approved stack, content structure and Slate, Citron and Violet palette.
+See [AGENTS.md](AGENTS.md) for the approved stack, content structure and Slate, Citron and Violet palette.
 
-## Local development after scaffolding
+## Local development
 
 Use Node 24 LTS and pnpm 12. Run these commands from the repository root.
 

@@ -1,0 +1,36 @@
+---
+const grid = Array.from({ length: 21 }, (_, i) => i - 10);
+// Project a pair of peaks onto an isometric grid.
+const points = grid.map((x) =>
+  grid.map((y) => {
+    const height =
+      90 * Math.exp(-((x - 3) ** 2 + (y + 2) ** 2) / 24) +
+      52 * Math.exp(-((x + 6) ** 2 + (y - 1) ** 2) / 18);
+    return [170 + (x - y) * 8, Math.round(134 + (x + y) * 4 - height)];
+  }),
+);
+---
+
+<svg
+  viewBox="0 0 340 240"
+  class="hidden w-[35%] shrink-0 md:block"
+  aria-hidden="true"
+>
+  <g fill="none" stroke="var(--secondary)" stroke-width="0.85">
+    {points.map((row, i) => (
+      <>
+        <polyline points={row.join(" ")} />
+        <polyline points={points.map((line) => line[i]).join(" ")} />
+      </>
+    ))}
+  </g>
+  {[points[13][8], points[4][11]].map(([x, y]) => (
+    <circle
+      cx={x}
+      cy={y}
+      r="6"
+      fill="var(--primary)"
+      stroke="var(--on-primary)"
+    />
+  ))}
+</svg>

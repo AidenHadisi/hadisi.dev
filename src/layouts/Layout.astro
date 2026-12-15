@@ -1,0 +1,71 @@
+---
+import "@/styles/global.css";
+import "@/styles/prose.css";
+
+interface Metadata {
+  title: string;
+  description: string;
+}
+type Props = Metadata | { frontmatter: Metadata };
+const markdown = "frontmatter" in Astro.props;
+const { title, description } = markdown ? Astro.props.frontmatter : Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const links = [
+  ["Home", "/"],
+  ["Projects", "/projects/"],
+  ["Writing", "/blog/"],
+  ["Résumé", "/resume/"],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title === 'Aiden Hadisi' ? title : title + ' · Aiden Hadisi'}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Aiden Hadisi"
+      href="/rss.xml"
+    />
+  </head>
+  <body class="mx-auto flex min-h-dvh max-w-5xl flex-col px-6 sm:px-10">
+    <header class="flex flex-wrap items-center justify-between gap-5 border-b border-divider py-7 print:hidden">
+      <a
+        href="/"
+        class="flex items-center gap-2 text-xl font-bold tracking-tight"
+      >
+        <span class="size-4 border border-on-primary bg-primary"></span>Aiden
+        Hadisi
+      </a>
+      <nav class="flex gap-5 text-sm text-muted sm:gap-8" aria-label="Main">
+        {links.map(([label, path]) => (
+          <a
+            href={path}
+            aria-current={canonical.pathname === path ? "page" : undefined}
+            class="aria-[current=page]:font-semibold aria-[current=page]:text-secondary aria-[current=page]:underline underline-offset-6"
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+    </header>
+    <main class:list={["flex-1 py-12 sm:py-16", { prose: markdown }]}>
+      <slot />
+    </main>
+    <footer class="flex justify-between border-t border-divider py-7 text-sm text-muted print:hidden">
+      <span>© {new Date().getFullYear()} Aiden Hadisi</span>
+      <a href="/rss.xml" class="text-secondary">
+        RSS feed
+      </a>
+    </footer>
+  </body>
+</html>

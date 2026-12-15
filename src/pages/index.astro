@@ -1,0 +1,46 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Entries from "@/components/Entries.astro";
+import Surface from "@/components/Surface.astro";
+---
+
+<Layout
+  title="Aiden Hadisi"
+  description="Aiden Hadisi’s projects and writing on software engineering and machine learning."
+>
+  <div class="mb-16 flex items-center justify-between gap-6 md:my-12 md:mb-24">
+    <div>
+      <h1>
+        Software engineer<span class="text-secondary">.</span>
+      </h1>
+      <p class="mt-4 max-w-md text-lg leading-relaxed text-muted">
+        I’m Aiden Hadisi. I write about building software and machine learning
+        systems.
+      </p>
+      <div class="mt-7 flex items-center gap-6 font-semibold">
+        <a
+          class="rounded-md border border-on-primary bg-primary px-5 py-3 text-on-primary"
+          href="/projects/"
+        >
+          View my work &nbsp; ↗
+        </a>
+        <a class="text-secondary underline underline-offset-4" href="/resume/">
+          Résumé
+        </a>
+      </div>
+    </div>
+    <Surface />
+  </div>
+  <section>
+    <h2 class="mb-4 text-xs font-bold tracking-widest text-muted uppercase">
+      Latest writing
+    </h2>
+    <Entries collection="blog" limit={3} />
+  </section>
+  <section class="mt-9">
+    <h2 class="mb-4 text-xs font-bold tracking-widest text-muted uppercase">
+      Projects
+    </h2>
+    <Entries collection="projects" limit={3} />
+  </section>
+</Layout>

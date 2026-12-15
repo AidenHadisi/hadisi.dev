@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8f9fc;
+  --surface: #edeef6;
+  --text: #1a2336;
+  --muted: #505970;
+  --divider: #d5d9e6;
+  --secondary: #663cb0;
+  --primary: #c6f653;
+  --on-primary: #192237;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: #192337;
+    --surface: #25304a;
+    --text: #f5f6ff;
+    --muted: #b9c3d8;
+    --divider: #414d68;
+    --secondary: #c6abff;
+    --on-primary: #192337;
+  }
+}
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-divider: var(--divider);
+  --color-secondary: var(--secondary);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+}
+@theme {
+  --font-serif: Georgia, serif;
+  --text-display: clamp(2.6rem, 6vw, 4.5rem);
+}
+@layer base {
+  body {
+    @apply bg-background text-ink antialiased;
+  }
+  h1 {
+    @apply font-serif text-display leading-tight tracking-[-0.05em];
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 4px;
+  }
+}
+@media print {
+  body {
+    background: white;
+  }
+  main {
+    padding: 0;
+  }
+}

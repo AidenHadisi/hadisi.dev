@@ -1,0 +1,46 @@
+---
+import { getCollection } from "astro:content";
+interface Props {
+  collection: "blog" | "projects";
+  limit?: number;
+}
+const { collection, limit } = Astro.props;
+const entries =
+  collection === "blog"
+    ? (await getCollection("blog")).sort(
+        (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
+      )
+    : await getCollection("projects");
+---
+
+<ul class="divide-y divide-divider border-t border-divider">
+  {entries.slice(0, limit).map(({ id, data }) => (
+    <li>
+      <a
+        class="group flex items-center justify-between gap-4 py-6 hover:no-underline"
+        href={`/${collection}/${id}/`}
+      >
+        <div>
+          <p class="text-xl font-semibold tracking-tight group-hover:underline">
+            {data.title}
+          </p>
+          <p class="mt-1 text-muted">{data.description}</p>
+        </div>
+        {"pubDate" in data && (
+          <time
+            class="ml-auto hidden shrink-0 text-sm text-muted sm:block"
+            datetime={data.pubDate.toISOString()}
+          >
+            {data.pubDate.toLocaleDateString("en-US", {
+              dateStyle: "medium",
+              timeZone: "UTC",
+            })}
+          </time>
+        )}
+        <span class="text-xl text-secondary" aria-hidden="true">
+          →
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>
