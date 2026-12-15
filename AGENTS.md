@@ -66,7 +66,7 @@ Create files as needed. Keep generated `.astro/` and `dist/` out of source contr
 - Query collections directly with `getCollection()` or `getEntry()`. Sort posts newest first for listings and RSS. Generate detail URLs from `entry.id` in `getStaticPaths()` and call `render(entry)`. Use Astro’s built-in Shiki highlighting.
 - Fail the build on invalid metadata or broken required references. Unknown URLs should return 404. Avoid fallback content, wrappers around collection APIs and duplicated content types.
 - Set Astro’s `site` to `https://hadisi.dev`. Derive canonical URLs, Open Graph metadata, RSS and sitemap URLs from it. Keep configuration in source unless it varies by environment. Never expose secrets to browser code.
-- Build portable `dist/` output. Cloudflare Workers Static Assets is the preferred deployment target. Confirm hosting before configuring deployment.
+- Cloudflare Workers Builds deploys `dist/` to `https://hadisi.dev` on pushes to `main`. Keep `wrangler.jsonc` configured for static assets.
 
 ## Code style
 
